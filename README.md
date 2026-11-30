@@ -131,26 +131,6 @@ Evaluation on **PeMS08** (15-min primary forecast horizon, Table 2 & Figures 2�
 
 ---
 
-## 🔬 Mathematical Formulations Implemented
-
-1. **Multi-Source Observation & Preprocessing**:
-   $$\mathbf{X} = [\mathbf{X}_{tr}, \mathbf{X}_{env}, \mathbf{X}_{road}], \quad \mathbf{X}_p = P(\mathbf{X})$$
-2. **Dynamic Hypergraph Transformer (DHT)**:
-   $$\mathbf{H}_0 = E(\mathbf{X}_p), \quad \mathbf{H}_d = \text{DHT}(\mathbf{H}_0, \mathcal{G})$$
-3. **Dynamic Topology Evolution Engine (DTEE)**:
-   $$\mathbf{S}_t = \Psi(\mathbf{H}_d), \quad \mathbf{D}_t = \mathbf{S}_t - \mathbf{S}_{t-1}, \quad \mathbf{T}_t = \Phi(\mathbf{S}_t, \mathbf{D}_t)$$
-   $$\mathbf{E}_t = \Gamma(\mathbf{T}_t, \mathbf{E}), \quad \mathbf{M}_t^{Topo} = \lambda \mathbf{S}_t + (1-\lambda) \mathbf{E}_t$$
-4. **Environmental Cascade Intelligence Module (ECIM)**:
-   $$\mathbf{C}_t = \Theta(\mathbf{M}_t^{Topo}, \mathbf{X}_{env}), \quad \mathbf{A}_t = \Lambda(\mathbf{C}_t), \quad \mathbf{P}_t = \Pi(\mathbf{A}_t, \mathbf{M}_t^{Topo})$$
-   $$\mathbf{Q}_t = \Omega(\mathbf{P}_t), \quad \mathbf{R}_t = \Phi(\mathbf{C}_t, \mathbf{Q}_t)$$
-5. **Adaptive Traffic Regime Modelling (ATRM)**:
-   $$\mathbf{L}_t = \Upsilon(\mathbf{R}_t), \quad \mathbf{T}_t = \Xi(\mathbf{L}_t, \mathbf{L}_{t-1}), \quad \mathbf{M}_t^{Reg} = \beta \mathbf{L}_t + (1-\beta) \mathbf{T}_t$$
-   $$\kappa_t = \Omega(\mathbf{M}_t^{Reg}), \quad \mathbf{Z}_t = \Lambda(\mathbf{M}_t^{Reg}, \kappa_t)$$
-6. **Multi-Horizon Objective**:
-   $$\mathcal{L}_{total} = \sum_{h=1}^H \lambda_h \mathcal{L}_h(\mathbf{Y}_h, \hat{\mathbf{Y}}_h)$$
-
----
-
 ## 🛠️ Hardware Requirements
 - **OS**: Windows / Linux / macOS
 - **GPU**: NVIDIA RTX series GPU recommended (CUDA 11.8+ / 12.x)
